@@ -1,0 +1,49 @@
+import math
+import matplotlib.pyplot as plt
+
+valor_verdadero = math.e  
+aproximacion = 0
+i = 0
+
+iteraciones = []
+aproximaciones = []
+errores = []
+
+while True:
+    aproximacion += 1 / math.factorial(i)
+    error_verdadero = abs(valor_verdadero - aproximacion)
+    e_relativo = error_verdadero / valor_verdadero
+    e_r_porcentual = e_relativo * 100
+
+    print(f"i={i}, Aproximacion={aproximacion:.10f}, Ev={error_verdadero:.10f}, "
+          f"Er={e_relativo:.10f}, Erp={e_r_porcentual:.10f}%")
+
+    # Guardamos valores para graficar
+    iteraciones.append(i)
+    aproximaciones.append(aproximacion)
+    errores.append(e_r_porcentual)
+
+    if e_r_porcentual <= 0.0001:
+        break
+
+    i += 1
+
+# Gráfica de la aproximación a e
+plt.plot(iteraciones, aproximaciones, marker="o", label="Aproximación")
+plt.axhline(y=valor_verdadero, color="r", linestyle="--", label="Valor verdadero (e)")
+plt.xlabel("Iteraciones (i)")
+plt.ylabel("Valor de e aproximado")
+plt.title("Aproximación de e con Serie de Taylor")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+# Gráfica del error porcentual
+plt.plot(iteraciones, errores, marker="x", color="orange", label="Error porcentual")
+plt.yscale("log")  # Escala logarítmica para ver mejor la disminución del error
+plt.xlabel("Iteraciones (i)")
+plt.ylabel("Error relativo porcentual (%)")
+plt.title("Disminución del error en la aproximación de e")
+plt.legend()
+plt.grid(True, which="both")
+plt.show()
